@@ -27,3 +27,7 @@ dist-ssr
 
 # Environment variables
 .env.local
+# Local environment configuration
+.env
+.env.*
+!.env.example
