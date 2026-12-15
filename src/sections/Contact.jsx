@@ -7,6 +7,7 @@ import ContactExperience from "../components/models/contact/ContactExperience";
 const Contact = () => {
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -20,7 +21,8 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true); // Show loading state
+    setStatus("");
+    setLoading(true);
 
     try {
       await emailjs.sendForm(
@@ -32,8 +34,10 @@ const Contact = () => {
 
       // Reset form and stop loading
       setForm({ name: "", email: "", message: "" });
+      setStatus("Your message was sent successfully.");
     } catch (error) {
-      console.error("EmailJS Error:", error); // Optional: show toast
+      console.error("EmailJS Error:", error);
+      setStatus("Sorry, your message could not be sent. Please try again.");
     } finally {
       setLoading(false); // Always stop loading, even on error
     }
@@ -93,7 +97,7 @@ const Contact = () => {
                   />
                 </div>
 
-                <button type="submit">
+                <button type="submit" disabled={loading} aria-busy={loading}>
                   <div className="cta-button group">
                     <div className="bg-circle" />
                     <p className="text">
@@ -104,6 +108,7 @@ const Contact = () => {
                     </div>
                   </div>
                 </button>
+                <p role="status" aria-live="polite" className="text-sm" aria-atomic="true">{status}</p>
               </form>
             </div>
           </div>
