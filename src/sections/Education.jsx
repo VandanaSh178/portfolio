@@ -1,71 +1,70 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-const educationData = [
-  {
-    degree: "Bachelor of Technology (B.Tech)",
-    branch: "Electronics and Communication Engineering",
-    institution: "National Institute of Technology, Manipur",
-    duration: "2023 – 2027",
-    cgpa: "8.45/10",
-    rank: "Top 5",
-    status: "Final Year",
+import {
+  FaGraduationCap,
+  FaCalendarAlt,
+  FaMapMarkerAlt,
+  FaTrophy,
+  FaBookOpen,
+  FaLaptopCode,
+  FaCheckCircle,
+} from "react-icons/fa";
 
-    coursework: [
-      "Computer Architecture",
-      "Digital Electronics",
-      "Digital Communication",
-      "Control Systems",
-    ],
-
-    technicalFoundations: [
-      "Data Structures & Algorithms",
-      "Object-Oriented Programming",
-      "Database Management Systems",
-      "Operating Systems",
-      "Computer Networks",
-    ],
-
-    activities: [
-      "Ranked among the top 5 students in the department.",
-      "Active participation in competitive programming and hackathons.",
-      "Hands-on experience in backend development, full-stack applications, and AI-powered systems.",
-    ],
-  },
-];
+import { education } from "../constants/index.jsx";
 
 const Education = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
+  const reduceMotion = useReducedMotion();
 
+  const containerVariants = {
+    hidden: {
+      opacity: reduceMotion ? 1 : 0,
+    },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
+        staggerChildren: reduceMotion ? 0 : 0.15,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-
+    hidden: {
+      opacity: reduceMotion ? 1 : 0,
+      y: reduceMotion ? 0 : 25,
+    },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6 },
+      transition: {
+        duration: reduceMotion ? 0 : 0.6,
+      },
     },
   };
 
   return (
-    <section id="education" className="py-24">
-      <div className="container mx-auto px-6 md:px-12 lg:px-20">
+    <section
+      id="education"
+      className="relative w-full py-20 md:py-24"
+    >
+      {/* Decorative Background */}
 
-        {/* Section Title */}
+      <div
+        className="absolute top-20 left-0 w-72 h-72
+                   rounded-full bg-blue-500/5
+                   blur-[100px] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+
+        {/* Section Heading */}
+
         <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="text-center mb-12 md:mb-16"
+          variants={itemVariants}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
         >
           <span className="text-blue-400 text-sm font-semibold uppercase tracking-widest">
             Academic Background
@@ -75,15 +74,17 @@ const Education = () => {
             Education
           </h2>
 
-          <p className="text-base md:text-lg text-gray-400 mt-4 max-w-3xl mx-auto">
-            My academic journey and technical foundation in
-            engineering and computer science.
+          <p className="text-base md:text-lg text-gray-400 mt-4 max-w-3xl mx-auto leading-relaxed">
+            My academic journey, engineering background,
+            and technical foundation in computer science
+            and software development.
           </p>
 
           <div className="w-20 h-1 bg-blue-500 rounded-full mx-auto mt-6" />
         </motion.div>
 
         {/* Education Cards */}
+
         <motion.div
           className="max-w-5xl mx-auto space-y-8"
           variants={containerVariants}
@@ -91,130 +92,281 @@ const Education = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
         >
-          {educationData.map((edu) => (
-            <motion.div
-              key={edu.institution}
+          {education.map((edu) => (
+            <motion.article
+              key={`${edu.institution}-${edu.degree}`}
               variants={itemVariants}
-              className="bg-gray-800/50 rounded-2xl p-6 md:p-10 border border-gray-700 hover:border-blue-500/50 transition-colors duration-300"
+              className="relative overflow-hidden
+                         bg-gray-800/40 border border-gray-700
+                         rounded-3xl p-6 md:p-10
+                         hover:border-blue-500/50
+                         transition-colors duration-300"
             >
 
-              {/* Institution Details */}
-              <div className="flex flex-col md:flex-row md:justify-between gap-4 mb-8">
-                <div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-blue-400">
-                    {edu.institution}
-                  </h3>
+              {/* Decorative Glow */}
 
-                  <p className="text-xl font-semibold text-white mt-3">
-                    {edu.degree}
-                  </p>
+              <div
+                className="absolute -top-20 -right-20
+                           w-64 h-64 rounded-full
+                           bg-blue-500/5 blur-3xl
+                           pointer-events-none"
+                aria-hidden="true"
+              />
 
-                  <p className="text-gray-300 mt-1">
-                    {edu.branch}
-                  </p>
+              {/* Institution Header */}
+
+              <div className="relative flex flex-col md:flex-row md:justify-between gap-6 mb-10">
+
+                <div className="flex flex-col sm:flex-row items-start gap-5">
+
+                  {/* Institute Logo */}
+
+                  <div
+                    className="w-20 h-20 md:w-24 md:h-24
+                               shrink-0 rounded-2xl
+                               bg-white p-3
+                               flex items-center justify-center"
+                  >
+                    {edu.logoPath ? (
+                      <img
+                        src={edu.logoPath}
+                        alt={`${edu.institution} logo`}
+                        className="w-full h-full object-contain"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <FaGraduationCap
+                        size={40}
+                        className="text-blue-600"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+
+                  {/* Institution Details */}
+
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-bold text-white leading-tight">
+                      {edu.institution}
+                    </h3>
+
+                    <p className="text-lg md:text-xl font-semibold text-blue-400 mt-3">
+                      {edu.degree}
+                    </p>
+
+                    <p className="text-gray-300 mt-2">
+                      {edu.branch}
+                    </p>
+
+                    {edu.location && (
+                      <div className="flex items-center gap-2 text-sm text-gray-400 mt-3">
+                        <FaMapMarkerAlt
+                          className="text-blue-400"
+                          aria-hidden="true"
+                        />
+                        {edu.location}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
-                <div className="md:text-right">
-                  <span className="inline-block px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm font-semibold">
-                    {edu.status}
-                  </span>
+                {/* Duration and Status */}
 
-                  <p className="text-gray-400 mt-3">
+                <div className="flex flex-col items-start md:items-end gap-3 shrink-0">
+
+                  {edu.status && (
+                    <span
+                      className="inline-flex items-center gap-2
+                                 px-4 py-2 rounded-full
+                                 bg-green-500/10
+                                 border border-green-500/20
+                                 text-green-400 text-sm font-medium"
+                    >
+                      <span
+                        className="w-2 h-2 rounded-full
+                                   bg-green-400
+                                   motion-safe:animate-pulse"
+                        aria-hidden="true"
+                      />
+
+                      {edu.status}
+                    </span>
+                  )}
+
+                  <div className="flex items-center gap-2 text-gray-400 text-sm">
+                    <FaCalendarAlt
+                      className="text-blue-400"
+                      aria-hidden="true"
+                    />
+
                     {edu.duration}
-                  </p>
+                  </div>
+
                 </div>
               </div>
 
               {/* Academic Statistics */}
-              <div className="grid grid-cols-2 gap-4 mb-10">
+
+              <div className="grid grid-cols-2 gap-4 md:gap-6 mb-10">
+
+                {/* CGPA */}
+
                 <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  className="bg-black/20 border border-gray-700 rounded-xl p-6 text-center"
+                  whileHover={
+                    reduceMotion ? undefined : { y: -4 }
+                  }
+                  className="bg-black/30 border border-gray-700
+                             rounded-2xl p-5 md:p-8
+                             text-center
+                             hover:border-blue-500/40
+                             transition-colors"
                 >
-                  <p className="text-3xl md:text-4xl font-bold text-blue-400">
+                  <FaGraduationCap
+                    size={26}
+                    className="text-blue-400 mx-auto mb-4"
+                    aria-hidden="true"
+                  />
+
+                  <p className="text-3xl md:text-5xl font-bold text-blue-400">
                     {edu.cgpa}
                   </p>
 
-                  <p className="text-gray-400 text-sm mt-2">
+                  <p className="text-gray-400 text-xs md:text-sm mt-3">
                     Cumulative GPA
                   </p>
                 </motion.div>
 
+                {/* Department Rank */}
+
                 <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  className="bg-black/20 border border-gray-700 rounded-xl p-6 text-center"
+                  whileHover={
+                    reduceMotion ? undefined : { y: -4 }
+                  }
+                  className="bg-black/30 border border-gray-700
+                             rounded-2xl p-5 md:p-8
+                             text-center
+                             hover:border-blue-500/40
+                             transition-colors"
                 >
-                  <p className="text-3xl md:text-4xl font-bold text-blue-400">
+                  <FaTrophy
+                    size={24}
+                    className="text-yellow-400 mx-auto mb-4"
+                    aria-hidden="true"
+                  />
+
+                  <p className="text-3xl md:text-5xl font-bold text-blue-400">
                     {edu.rank}
                   </p>
 
-                  <p className="text-gray-400 text-sm mt-2">
+                  <p className="text-gray-400 text-xs md:text-sm mt-3">
                     Department Rank
                   </p>
                 </motion.div>
+
               </div>
 
-              {/* Relevant Coursework */}
-              <div className="mb-8">
-                <h4 className="text-xl font-semibold text-white mb-4">
-                  Relevant Coursework
-                </h4>
+              {/* Academic Coursework */}
 
-                <div className="flex flex-wrap gap-3">
-                  {edu.coursework.map((course) => (
-                    <motion.span
-                      key={course}
-                      whileHover={{ scale: 1.05 }}
-                      className="px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-300 text-sm"
-                    >
-                      {course}
-                    </motion.span>
-                  ))}
+              {!!edu.coursework?.length && (
+                <div className="mb-8">
+
+                  <h4 className="flex items-center gap-3 text-lg md:text-xl font-semibold text-white mb-5">
+                    <FaBookOpen
+                      className="text-blue-400"
+                      aria-hidden="true"
+                    />
+
+                    Relevant Engineering Coursework
+                  </h4>
+
+                  <div className="flex flex-wrap gap-3">
+                    {edu.coursework.map((course) => (
+                      <span
+                        key={course}
+                        className="px-4 py-2 rounded-lg
+                                   bg-blue-500/10
+                                   border border-blue-500/20
+                                   text-blue-300 text-sm
+                                   hover:border-blue-500/50
+                                   transition-colors"
+                      >
+                        {course}
+                      </span>
+                    ))}
+                  </div>
+
                 </div>
-              </div>
+              )}
 
               {/* Computer Science Fundamentals */}
-              <div className="mb-8">
-                <h4 className="text-xl font-semibold text-white mb-4">
-                  Computer Science Fundamentals
-                </h4>
 
-                <div className="flex flex-wrap gap-3">
-                  {edu.technicalFoundations.map((skill) => (
-                    <motion.span
-                      key={skill}
-                      whileHover={{ scale: 1.05 }}
-                      className="px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-300 text-sm"
-                    >
-                      {skill}
-                    </motion.span>
-                  ))}
+              {!!edu.technicalFoundations?.length && (
+                <div className="mb-8">
+
+                  <h4 className="flex items-center gap-3 text-lg md:text-xl font-semibold text-white mb-5">
+                    <FaLaptopCode
+                      className="text-blue-400"
+                      aria-hidden="true"
+                    />
+
+                    Computer Science Fundamentals
+                  </h4>
+
+                  <div className="flex flex-wrap gap-3">
+                    {edu.technicalFoundations.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-4 py-2 rounded-lg
+                                   bg-slate-800/60
+                                   border border-slate-700
+                                   text-gray-300 text-sm
+                                   hover:border-blue-500/50
+                                   transition-colors"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+
                 </div>
-              </div>
+              )}
 
               {/* Academic Highlights */}
-              <div>
-                <h4 className="text-xl font-semibold text-white mb-4">
-                  Academic Highlights
-                </h4>
 
-                <ul className="space-y-3">
-                  {edu.activities.map((activity) => (
-                    <li
-                      key={activity}
-                      className="flex items-start gap-3 text-gray-300"
-                    >
-                      <span className="text-blue-400 mt-1">
-                        ✦
-                      </span>
+              {!!edu.activities?.length && (
+                <div className="border-t border-gray-700 pt-8">
 
-                      <span>{activity}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <h4 className="flex items-center gap-3 text-lg md:text-xl font-semibold text-white mb-5">
+                    <FaTrophy
+                      className="text-blue-400"
+                      aria-hidden="true"
+                    />
 
-            </motion.div>
+                    Academic Highlights
+                  </h4>
+
+                  <ul className="space-y-4">
+                    {edu.activities.map((activity) => (
+                      <li
+                        key={activity}
+                        className="flex items-start gap-3
+                                   text-sm md:text-base
+                                   text-gray-300 leading-relaxed"
+                      >
+                        <FaCheckCircle
+                          className="text-blue-400 shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
+
+                        <span>{activity}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                </div>
+              )}
+
+            </motion.article>
           ))}
         </motion.div>
 
