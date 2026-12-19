@@ -42,8 +42,9 @@ export const navLinks = [
   { name: "Projects", link: "#projects" },
   { name: "Experience", link: "#experience" },
   { name: "Coding Profiles", link: "#profiles" },
-  { name: "Education", link: "#education" },
   { name: "Achievements", link: "#achievements" },
+  { name: "Education", link: "#education" },
+  { name: "Certificates", link: "#certificates" },
   { name: "Contact", link: "#contact" },
 ];
 
@@ -57,15 +58,15 @@ export const words = [
     imgPath: "/images/ideas.svg",
   },
   {
-    text: "Solutions",
+    text: "Concepts",
     imgPath: "/images/concepts.svg",
   },
   {
-    text: "Applications",
+    text: "Designs",
     imgPath: "/images/designs.svg",
   },
   {
-    text: "Systems",
+    text: "Innovation",
     imgPath: "/images/code.svg",
   },
 ];
@@ -280,18 +281,22 @@ export const skillStats = [
   {
     value: "900+",
     label: "DSA Problems Solved",
+    description: "Across coding platforms",
   },
   {
     value: "1590",
     label: "Peak LeetCode Rating",
+    description: "Competitive programming",
   },
   {
     value: "8.45",
     label: "Academic CGPA",
+    description: "NIT Manipur",
   },
   {
     value: "1405",
     label: "CodeChef Rating",
+    description: "2-Star Coder",
   },
 ];
 
@@ -302,28 +307,31 @@ export const skillStats = [
 export const expCards = [
   {
     title: "Open Source Contributor",
-    company: "GirlScript Summer of Code 2025",
+    company: "GirlScript Summer of Code (GSSoC)",
     logoPath: "/images/gssoc_logo.png",
     date: "2025",
     location: "Remote",
     status: "Open Source",
 
+    description:
+      "Participated in a collaborative open-source development program to strengthen practical software engineering skills and gain exposure to community-driven development.",
+
     responsibilities: [
-      "Participated in an open-source development program focused on collaborative software engineering.",
-
-      "Worked with Git and GitHub-based contribution workflows, including repositories, issues, branches, and pull requests.",
-
-      "Gained practical exposure to collaborative development and open-source project practices.",
-
-      "Strengthened technical communication, version control, and software development skills.",
+      "Participated in community-driven open-source development.",
+      "Gained practical exposure to Git and GitHub collaboration workflows.",
+      "Developed familiarity with repository management, issue tracking, and pull request workflows.",
+      "Strengthened technical problem-solving, collaboration, and software development skills.",
     ],
 
     techStack: [
       "Git",
       "GitHub",
       "Open Source",
-      "Software Development",
+      "Version Control",
+      "Collaboration",
     ],
+
+    link: "",
   },
 ];
 
@@ -732,26 +740,30 @@ export const achievementsStats = [
 export const achievements = [
   {
     title: "2nd Position – Ten Days of Code",
-
     organization: "NIT Durgapur",
+    category: "Competitive Programming",
+    featured: true,
 
     description:
-      "Secured second position in a Java programming competition demonstrating algorithmic problem-solving and programming proficiency.",
+      "Secured second position in a Java programming competition demonstrating strong algorithmic thinking and problem-solving proficiency.",
   },
 
   {
     title: "AlgoUniversity Graph Camp",
-
     organization: "AlgoUniversity",
+    category: "Technical Recognition",
+    year: "2026",
+    featured: true,
 
     description:
-      "Shortlisted for the Graph Camp focused on graph algorithms and competitive programming.",
+      "Shortlisted for the Graph Camp focused on graph algorithms, advanced problem-solving, and competitive programming.",
   },
 
   {
     title: "Regen Hackathon Finalist",
-
     organization: "Regen Hackathon",
+    category: "Hackathon",
+    featured: true,
 
     description:
       "Selected as a finalist in a hackathon focused on collaborative problem-solving and technology-driven innovation.",
@@ -759,11 +771,33 @@ export const achievements = [
 
   {
     title: "Open Source Contributor",
-
-    organization: "GirlScript Summer of Code 2025",
+    organization: "GirlScript Summer of Code",
+    category: "Open Source",
+    year: "2025",
+    featured: false,
 
     description:
-      "Participated in an open-source development program to strengthen collaborative software engineering skills.",
+      "Participated in a collaborative open-source development program to strengthen software engineering and community collaboration skills.",
+  },
+
+  {
+    title: "Top 5 Department Rank",
+    organization: "NIT Manipur",
+    category: "Academic Excellence",
+    featured: false,
+
+    description:
+      "Ranked among the top five students in the Electronics and Communication Engineering department with a CGPA of 8.45/10.",
+  },
+
+  {
+    title: "900+ DSA Problems Solved",
+    organization: "Competitive Programming Platforms",
+    category: "Problem Solving",
+    featured: false,
+
+    description:
+      "Solved over 900 data structures and algorithms problems across multiple coding platforms, strengthening algorithmic thinking and programming proficiency.",
   },
 ];
 
@@ -774,22 +808,41 @@ export const achievements = [
 export const education = [
   {
     institution: "National Institute of Technology Manipur",
-
     degree: "Bachelor of Technology (B.Tech)",
-
     branch: "Electronics and Communication Engineering",
-
     duration: "2023 – 2027",
-
     cgpa: "8.45/10",
-
-    rank: "Top 5 in Department",
-
+    rank: "Top 5",
     location: "Imphal, Manipur, India",
-
     logoPath: "/images/nitmanipur.jpeg",
-
     status: "Final Year",
+
+    coursework: [
+      "Computer Architecture",
+      "Digital Electronics",
+      "Digital Communication",
+      "Control Systems",
+    ],
+
+    technicalFoundations: [
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "Database Management Systems",
+      "Operating Systems",
+      "Computer Networks",
+    ],
+
+    activities: [
+      "Ranked among the top 5 students in the department.",
+
+      "Solved 900+ DSA problems across coding platforms.",
+
+      "Active participation in coding competitions, hackathons, and open-source development.",
+
+      "Built practical projects involving AI engineering, database internals, backend development, and full-stack applications.",
+
+      "Developed strong analytical thinking and software engineering fundamentals.",
+    ],
   },
 ];
 
