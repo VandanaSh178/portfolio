@@ -5,6 +5,7 @@ import Navbar from "./components/NavBar";
 import Hero from "./sections/Hero";
 import Footer from "./sections/Footer";
 
+
 // Lazy-loaded sections
 const About = lazy(() => import("./sections/About"));
 const Education = lazy(() => import("./sections/Education"));
@@ -14,6 +15,7 @@ const ShowcaseSection = lazy(() => import("./sections/ShowcaseSection"));
 const Experience = lazy(() => import("./sections/Experience"));
 const CodingProfiles = lazy(() => import("./sections/CodingProfiles"));
 const Certificates = lazy(() => import("./sections/Certificates"));
+const Achievements = lazy(() => import("./sections/Achievements"));
 const LogoShowcase = lazy(() => import("./sections/LogoShowcase"));
 const FeatureCards = lazy(() => import("./sections/FeatureCards"));
 const Contact = lazy(() => import("./sections/Contact"));
@@ -86,6 +88,10 @@ const App = () => {
         {/* Academic Background */}
         <LazySection>
           <Education />
+        </LazySection>
+
+        <LazySection>
+          <Achievements />
         </LazySection>
 
         {/* Certifications */}

@@ -43,6 +43,7 @@ export const navLinks = [
   { name: "Experience", link: "#experience" },
   { name: "Coding Profiles", link: "#profiles" },
   { name: "Education", link: "#education" },
+  { name: "Achievements", link: "#achievements" },
   { name: "Contact", link: "#contact" },
 ];
 
